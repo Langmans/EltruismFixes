@@ -5,27 +5,40 @@ outside it, so an Eltruism update does not undo them. WoW: Forever (16001).
 
 ## Fixes
 
-- **Crit and haste in combat.** The "Eltruism Stats 1" datatext shows `N/A` while the game keeps
-  your stats secret, which it does in combat. With this addon it shows the real numbers, and it
-  updates as soon as combat ends.
+The game keeps your stats secret in combat, and Eltruism's stat datatexts cannot handle that. With
+this addon they show the real numbers, and they update as soon as combat ends.
 
-After a `/reload` in combat the datatext stays on `N/A` until that combat is over.
+| Datatext | Without the addon | With it |
+|---|---|---|
+| Eltruism Stats 1: crit, haste | `N/A` | real numbers |
+| Eltruism Stats 2: power, hit | `N/A` | real numbers, see below |
+| Eltruism Stats 3: armor, dodge | `N/A` | real numbers |
+| Eltruism Spell Haste | Lua error | real number |
+
+- After a `/reload` in combat, Stats 1 and 2 stay on `N/A` until that combat is over.
+- Power and hit are totals Eltruism adds up itself, which is not possible with secret numbers. The
+  addon uses the game's own total when that equals Eltruism's outside combat; otherwise that stat
+  stays on `N/A`.
+- The tooltip of these datatexts still shows `N/A` in combat.
 
 ## How it works
 
-Addons may not calculate with a secret number, but may pass one to a FontString, which shows it.
-ElvUI keeps every datatext in `DataTexts.RegisteredDataTexts` and only assigns them to a panel at
-login, so the addon replaces the datatext's `eventFunc` while loading
-(`## RequiredDeps: ElvUI_EltreumUI`).
+Addons may not calculate with a secret number or compare it, but may format one and pass the
+result to a FontString, which shows it. ElvUI keeps every datatext in
+`DataTexts.RegisteredDataTexts` and only assigns them to a panel at login, so the addon replaces a
+datatext's `eventFunc` while loading (`## RequiredDeps: ElvUI_EltreumUI`).
 
-The replacement lets Eltruism draw on a stand-in panel. Readable numbers go to the real text
-unchanged. From those the addon also sees whether Eltruism shows the weapon or the spell numbers
-(which depends on class and spec): the shown crit is the weapon crit or it is not. When the stats
-are secret it uses Eltruism's own format, value colour included, with the secret numbers of that
-kind in place of `N/A`.
+`Datatext.lua` lets Eltruism draw on a stand-in panel. What Eltruism can read goes to the real text
+unchanged; `N/A` is replaced by the formatted secret number, in Eltruism's own format, value colour
+included. Which number that is (weapon or spell, which school, healing) depends on class and spec,
+and is learned from what Eltruism shows while the stats are readable: the addon looks for the
+function that gives the same number.
 
-`ADDON_RESTRICTION_STATE_CHANGED` is added to the datatext's events. It fires right before the
+`ADDON_RESTRICTION_STATE_CHANGED` is added to the datatexts' events. It fires right before the
 stats become secret and right after they are readable again.
+
+Eltruism's other datatexts (teleports, honor, loot method, ammo, config) do not use these stats;
+the teleports one already skips combat itself.
 
 ## Development
 

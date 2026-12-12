@@ -1,17 +1,28 @@
 ---@meta
--- Editor-only types: the parts of ElvUI's DataTexts module and of Eltruism's datatext the addon
--- touches. Not in the .toc, not in releases.
+-- Editor-only types: the addon's own table, and the parts of ElvUI's DataTexts module and of
+-- Eltruism's datatexts it touches. Not in the .toc, not in releases.
 
----ElvUI's global: { E, L, V, P, G }; the addon uses the engine (E).
+---The table the addon's files share.
+---@class EltruismFixes
+---@field Datatext fun(name: string): ElvUIDataText?
+---@field FixDatatext fun(name: string, read: (fun(): string?, string?), learn?: fun(first: number|string, second: number|string))
+---@field IsShown fun(value: number?, shown: number|string): boolean
+
+---ElvUI's global: { E, L, V, P, G }; the addon uses the engine (E) and the locale (L).
 ---@class ElvUIGlobal
 ---@field [1] ElvUIEngine
+---@field [2] table<string, string>
 
 ---@type ElvUIGlobal
 ElvUI = nil
 
 ---@class ElvUIEngine
 ---@field myclass string
+---@field media ElvUIMedia
 ---@field GetModule fun(self: ElvUIEngine, name: "DataTexts"): ElvUIDataTexts
+
+---@class ElvUIMedia
+---@field hexvaluecolor string the value colour, as "|cffrrggbb"
 
 ---@class ElvUIDataTexts
 ---@field RegisteredDataTexts table<string, ElvUIDataText?>
@@ -25,9 +36,9 @@ ElvUI = nil
 ---@class ElvUIDataTextPanel
 ---@field text FontString
 
----What Eltruism draws on instead of the real panel; its text takes "N/A" twice for secret stats.
+---What Eltruism draws on instead of the real panel.
 ---@class EltruismFixesStandInPanel
 ---@field text EltruismFixesStandInText
 
 ---@class EltruismFixesStandInText
----@field SetFormattedText fun(self: EltruismFixesStandInText, fmt: string, crit: number|string, haste: number|string)
+---@field SetFormattedText fun(self: EltruismFixesStandInText, fmt: string, first: number|string, second: number|string)

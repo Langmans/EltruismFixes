@@ -1,9 +1,13 @@
 ## Interface: 16001
 ## Title: Eltruism Fixes
-## Notes: Shows your real crit and haste in Eltruism's datatext during combat, instead of N/A.
+## Notes: Shows your real stats in Eltruism's datatexts during combat, instead of N/A.
 ## Author: Langmans
 ## Version: @project-version@
 ## RequiredDeps: ElvUI, ElvUI_EltreumUI
 ## X-License: MIT
 
+Datatext.lua
 CritHaste.lua
+PowerHit.lua
+ArmorDodge.lua
+SpellHaste.lua
