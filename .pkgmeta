@@ -1,0 +1,8 @@
+package-as: EltruismFixes
+
+ignore:
+  - annotations
+  - coverage
+  - tests
+  - eltruismfixes-dev-1.rockspec
+  - stylua.toml
