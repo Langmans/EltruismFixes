@@ -42,8 +42,22 @@ describe(NAME, function()
         assert.equal("Power: 90 Hit: 4.0%", ShownInCombat({ statType = "HEAL", stats = { healing = 90 } }))
     end)
 
-    it("leaves the power N/A when the game's own total is another number", function()
-        assert.equal("Power: N/A Hit: 2.0%", ShownInCombat({ stats = { effectivePower = 900 } }))
+    it("shows the power's parts when the game's own total is another number", function()
+        local client = NewClient({ stats = { effectivePower = 900 } })
+        client:EnterCombat()
+        client:Fire("UNIT_STATS")
+        assert.equal("Power: 200+50-10 Hit: 2.0%", client:Shown(NAME))
+        client.stats.power = { 1200, 0, 0 }
+        client:Fire("UNIT_STATS")
+        assert.equal("Power: 1,200 Hit: 2.0%", client:Shown(NAME))
+    end)
+
+    it("goes back to one number when the game's total is right again", function()
+        local client = NewClient({ stats = { effectivePower = 900 } })
+        client.stats.effectivePower = 240
+        client:EnterCombat()
+        client:Fire("UNIT_STATS")
+        assert.equal("Power: 240 Hit: 2.0%", client:Shown(NAME))
     end)
 
     it("leaves the hit N/A when part of it comes from rating, which cannot be added up", function()

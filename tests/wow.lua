@@ -153,6 +153,14 @@ function NewClient(opts)
     BreakUpLargeNumbers = TakesSecrets(function(value)
         return (("%d"):format(value):gsub("^(%d+)(%d%d%d)$", "%1,%2"))
     end)
+    C_StringUtil = {
+        TruncateWhenZero = TakesSecrets(function(value)
+            return value == 0 and "" or ("%d"):format(value)
+        end),
+        WrapString = TakesSecrets(function(infix, prefix, suffix)
+            return infix == "" and "" or (prefix or "") .. infix .. (suffix or "")
+        end),
+    }
 
     local DT = { RegisteredDataTexts = {} }
     local E = { myclass = opts.class or "PALADIN", media = { hexvaluecolor = "|cffffffff" } }

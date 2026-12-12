@@ -17,8 +17,8 @@ this addon they show the real numbers, and they update as soon as combat ends.
 
 - After a `/reload` in combat, Stats 1 and 2 stay on `N/A` until that combat is over.
 - Power and hit are totals Eltruism adds up itself, which is not possible with secret numbers. The
-  addon uses the game's own total when that equals Eltruism's outside combat; otherwise that stat
-  stays on `N/A`.
+  addon uses the game's own total when that equals Eltruism's outside combat. Otherwise attack power
+  is shown as its parts, such as `200+50-10` (base, buffs, debuffs), and hit stays on `N/A`.
 - The tooltip of these datatexts still shows `N/A` in combat.
 
 ## How it works
