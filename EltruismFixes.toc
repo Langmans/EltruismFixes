@@ -4,8 +4,10 @@
 ## Author: Langmans
 ## Version: @project-version@
 ## RequiredDeps: ElvUI, ElvUI_EltreumUI
+## OptionalDeps: _DebugLog
 ## X-License: MIT
 
+Debug.lua
 Datatext.lua
 CritHaste.lua
 PowerHit.lua

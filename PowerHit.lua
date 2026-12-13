@@ -48,7 +48,7 @@ local showsParts = false
 
 ---@param power number|string
 ---@param hit number|string
-local function Learn(power, hit)
+local function Find(power, hit)
     readPower, readHit, showsParts = nil, nil, false
     local base, bonus, malus = weaponAttackPower("player")
     if not canaccessvalue(base) or not canaccessvalue(bonus) or not canaccessvalue(malus) then return end
@@ -65,6 +65,21 @@ local function Learn(power, hit)
             return
         end
     end
+end
+
+-- What the log has last.
+local logged ---@type string?
+
+---Finds them again; the log has it when the outcome changed.
+---@param power number|string
+---@param hit number|string
+local function Learn(power, hit)
+    Find(power, hit)
+    local powerFrom = showsParts and "its parts" or readPower and "one total" or "unknown"
+    local found = "power: " .. powerFrom .. ", hit: " .. (readHit and "known" or "unknown")
+    if found == logged then return end
+    logged = found
+    ns.Log("stats", found)
 end
 
 ---@return string?, string?

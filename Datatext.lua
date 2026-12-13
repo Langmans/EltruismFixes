@@ -12,7 +12,11 @@ local DT = ElvUI[1]:GetModule("DataTexts")
 ---@return ElvUIDataText?
 function ns.Datatext(name)
     local data = DT.RegisteredDataTexts[name]
-    if not data then return end
+    if not data then
+        ns.Log("datatext", name, "not in Eltruism")
+        return
+    end
+    ns.Log("datatext", "fixed: " .. name)
     -- Fires right before the stats become secret and right after they are readable again.
     data.events[#data.events + 1] = "ADDON_RESTRICTION_STATE_CHANGED"
     return data

@@ -80,6 +80,7 @@ end
 function NewClient(opts)
     opts = opts or {}
     local client = {
+        ns = {},
         secret = opts.secret or false,
         statType = opts.statType or "MELEE",
         ---@type TestStats
@@ -247,7 +248,7 @@ function NewClient(opts)
         end
     end
 
-    local ns = {}
+    local ns = client.ns
     for _, file in ipairs(TOC_FILES) do
         assert(loadfile(file))(ADDON_NAME, ns)
     end

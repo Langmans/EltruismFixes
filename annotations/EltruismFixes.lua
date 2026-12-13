@@ -2,11 +2,19 @@
 -- Editor-only types: the addon's own table, and the parts of ElvUI's DataTexts module and of
 -- Eltruism's datatexts it touches. Not in the .toc, not in releases.
 
+---_DebugLog's global (a window of log tabs); nil when it is not loaded.
+---@class DebugLogApi
+---@field DebugLog fun(tab: string, format: string, ...: string) adds a line to the tab, made on first use
+
+---@type DebugLogApi?
+DLAPI = nil
+
 ---The table the addon's files share.
 ---@class EltruismFixes
 ---@field Datatext fun(name: string): ElvUIDataText?
 ---@field FixDatatext fun(name: string, read: (fun(): string?, string?), learn?: fun(first: number|string, second: number|string))
 ---@field IsShown fun(value: number?, shown: number|string): boolean
+---@field Log fun(category: string, text: string, problem: string?)
 
 ---ElvUI's global: { E, L, V, P, G }; the addon uses the engine (E) and the locale (L).
 ---@class ElvUIGlobal

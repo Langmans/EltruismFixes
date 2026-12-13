@@ -40,6 +40,9 @@ stats become secret and right after they are readable again.
 Eltruism's other datatexts (teleports, honor, loot method, ammo, config) do not use these stats;
 the teleports one already skips combat itself.
 
+With _DebugLog installed, `Debug.lua` logs which datatexts were fixed and which stats it recognised,
+in a tab of its own under `/dl`.
+
 ## Development
 
 ```
