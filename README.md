@@ -3,6 +3,9 @@
 Small fixes for [Eltruism](https://github.com/eltreum0/eltruism) (ElvUI_EltreumUI) that live
 outside it, so an Eltruism update does not undo them. WoW: Forever (16001).
 
+> [!NOTE]
+> **Inspiration:** crit and haste in Eltruism's bottom bar went blank during combat.
+
 ## Fixes
 
 The game keeps your stats secret in combat, and Eltruism's stat datatexts cannot handle that. With
