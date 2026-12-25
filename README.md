@@ -24,7 +24,16 @@ this addon they show the real numbers, and they update as soon as combat ends.
   is shown as its parts, such as `200+50-10` (base, buffs, debuffs), and hit stays on `N/A`.
 - The tooltip of these datatexts still shows `N/A` in combat.
 
+### Stutter with the mouse on the bar
+
+With the mouse on the fps and latency (ElvUI's *System* datatext, in Eltruism's bar) the game stood still for a
+moment each second: its tooltip measures the memory of every addon, over and over. Now that happens behind the
+loading screen, and when you press Shift; the tooltip says from when the numbers are.
+
 ## How it works
+
+`System.lua` calls ElvUI's own tooltip with the word ElvUI uses in combat to skip measuring, and tells it the
+mouse left, so that it does not draw each second.
 
 Addons may not calculate with a secret number or compare it, but may format one and pass the
 result to a FontString, which shows it. ElvUI keeps every datatext in

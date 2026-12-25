@@ -18,7 +18,7 @@ describe("the debug log", function()
         NewClient()
         assert.are.equal("EltruismFixes: datatext~fixed: Eltruism Stats 1", lines[1])
         lines = {}
-        NewClient({ noDatatexts = true })
+        NewClient({ noDatatexts = true, noSystem = true })
         assert.are.equal("EltruismFixes: WARN~datatext~not in Eltruism: Eltruism Stats 1", lines[1])
     end)
 

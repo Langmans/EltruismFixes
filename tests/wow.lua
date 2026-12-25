@@ -248,6 +248,86 @@ function NewClient(opts)
         end
     end
 
+    -- ElvUI's System datatext (System.lua): its tooltip measures the memory of every addon, unless it is
+    -- told that it is slow, and is drawn anew each second while the mouse is on it.
+    -- client.measured: how often; client.tooltip: its lines; client.shift, client.combat: what is so now.
+    client.measured, client.tooltip, client.shift, client.combat, client.clicked = 0, {}, false, false, nil
+    client.time = 1000
+    UpdateAddOnMemoryUsage = function()
+        client.measured = client.measured + 1
+        client.time = client.time + 180
+    end
+    UpdateAddOnCPUUsage = function()
+        client.cpuMeasured = true
+    end
+    C_CVar = {
+        GetCVarBool = function(name)
+            return name == "scriptProfile" and opts.profiling or false
+        end,
+    }
+    debugprofilestop = function()
+        return client.time
+    end
+    date = function()
+        return "20:15"
+    end
+    IsShiftKeyDown = function()
+        return client.shift
+    end
+    InCombatLockdown = function()
+        return client.combat
+    end
+    CreateFrame = function()
+        local frame = {}
+        function frame:RegisterEvent(event)
+            self.event = event
+        end
+        function frame:SetScript(_, handler)
+            client.listener = { event = self.event, run = handler }
+        end
+        return frame
+    end
+    E.global = { datatexts = { settings = { System = { showTooltip = not opts.noTooltip } } } }
+    DT.tooltip = {
+        AddLine = function(_, line)
+            table.insert(client.tooltip, line)
+        end,
+        ClearLines = function()
+            client.tooltip = {}
+        end,
+        Show = function() end,
+    }
+    if not opts.noSystem then
+        local entered = false
+        local function enter(_, slow)
+            if opts.noTooltip then return end
+            client.tooltip = { "Latency", "Memory" }
+            entered = true
+            if slow == 1 or not slow then UpdateAddOnMemoryUsage() end
+        end
+        DT.RegisteredDataTexts.System = {
+            events = { "MODIFIER_STATE_CHANGED" },
+            eventFunc = function(panel, event)
+                if event == "MODIFIER_STATE_CHANGED" then
+                    enter(panel)
+                else
+                    client.listed = true
+                end
+            end,
+            onUpdate = function(panel)
+                if entered then enter(panel) end
+            end,
+            onClick = function(_, button)
+                client.clicked = button
+            end,
+            onEnter = enter,
+            onLeave = function()
+                entered = false
+            end,
+        }
+    end
+    client.system = DT.RegisteredDataTexts.System
+
     local ns = client.ns
     for _, file in ipairs(TOC_FILES) do
         assert(loadfile(file))(ADDON_NAME, ns)

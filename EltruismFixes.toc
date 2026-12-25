@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Eltruism Fixes
-## Notes: Shows your real stats in Eltruism's datatexts during combat, instead of N/A.
+## Notes: Shows your real stats in Eltruism's datatexts during combat, instead of N/A, and no more stutter with the mouse on its bar.
 ## Author: Langmans
 ## Version: @project-version@
 ## Category-enUS: UI Overhaul
@@ -24,3 +24,4 @@ CritHaste.lua
 PowerHit.lua
 ArmorDodge.lua
 SpellHaste.lua
+System.lua

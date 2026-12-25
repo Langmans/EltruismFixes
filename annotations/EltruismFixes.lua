@@ -27,6 +27,7 @@ ElvUI = nil
 ---@class ElvUIEngine
 ---@field myclass string
 ---@field media ElvUIMedia
+---@field global { datatexts: { settings: { System: { showTooltip: boolean } } } }
 ---@field GetModule fun(self: ElvUIEngine, name: "DataTexts"): ElvUIDataTexts
 
 ---@class ElvUIMedia
@@ -34,11 +35,15 @@ ElvUI = nil
 
 ---@class ElvUIDataTexts
 ---@field RegisteredDataTexts table<string, ElvUIDataText?>
+---@field tooltip GameTooltip
 
 ---A registered datatext; ElvUI registers its events and sets eventFunc as OnEvent at login.
 ---@class ElvUIDataText
 ---@field events string[]
----@field eventFunc fun(panel: ElvUIDataTextPanel|EltruismFixesStandInPanel)
+---@field eventFunc fun(panel: ElvUIDataTextPanel|EltruismFixesStandInPanel, event?: string)
+---@field onEnter fun(panel: ElvUIDataTextPanel, slow?: number)
+---@field onLeave fun(panel: ElvUIDataTextPanel)
+---@field onClick fun(panel: ElvUIDataTextPanel, button: string)
 
 ---A slot of a datatext panel.
 ---@class ElvUIDataTextPanel
